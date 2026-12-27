@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,32 +17,27 @@
 package net.blockdynasty.economy.engine.platform.files.logs;
 
 import net.blockdynasty.economy.core.domain.services.log.Log;
-import net.blockdynasty.economy.libs.abstractions.platform.scheduler.ContextualTask;
+import net.blockdynasty.economy.engine.platform.files.ZipProcessor;
 import net.blockdynasty.economy.engine.platform.files.IConfigurationEngine;
 import net.blockdynasty.economy.libs.services.Console;
 import net.blockdynasty.economy.libs.abstractions.platform.scheduler.IScheduler;
 import net.blockdynasty.economy.engine.utils.UtilTime;
 
 import java.io.*;
-import java.util.HashSet;
 import java.util.Set;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
+import java.util.concurrent.ConcurrentHashMap;
 
 public abstract class AbstractLogger implements Log {
-    //private final BlockDynastyEconomy plugin;
     private static boolean firstInstanceCreated = false;
     private final File folder;
     private final File latest;
     private final Set<String> toAdd;
-    private volatile boolean zipping;
-    private final IScheduler scheduler;
 
+    private final ZipProcessor zip;
 
     public AbstractLogger(IConfigurationEngine config, IScheduler scheduler) {
-        //this.plugin = plugin;
-        this.scheduler = scheduler;
         this.folder = new File(config.getLogsPath());
+        this.zip = new ZipProcessor(config, scheduler, folder);
         this.latest = new File(folder, "LATEST.log");
         if (!folder.exists()) {
             folder.mkdirs();
@@ -54,11 +49,10 @@ public abstract class AbstractLogger implements Log {
                 Console.logError(ex.getMessage());
             }
         }
-        this.toAdd = new HashSet<>();
-        this.zipping = false;
+        this.toAdd = ConcurrentHashMap.newKeySet();
 
         if (!firstInstanceCreated) {
-            this.zipAndReplace();
+            this.zip.zipAndReplace(latest, toAdd);
             firstInstanceCreated = true;
         }
     }
@@ -78,46 +72,7 @@ public abstract class AbstractLogger implements Log {
     public abstract String getName();
 
     public void save() {
-        zipAndReplace();
-    }
-    private void zipAndReplace() {
-        zipping = true;
-
-        scheduler.runAsync( ContextualTask.build(() -> {
-            try {
-                String date = UtilTime.date();
-                date = date.replace("/", "-");
-                File zFile = new File(folder, date + ".zip");
-                int link = 1;
-                while (zFile.exists()) {
-                    zFile = new File(folder, (date + '[') + link + (']' + ".zip"));
-                    link++;
-                }
-                FileOutputStream fos = new FileOutputStream(zFile);
-                ZipOutputStream zipOut = new ZipOutputStream(fos);
-                FileInputStream fis = new FileInputStream(latest);
-                ZipEntry zipEntry = new ZipEntry(date + ".log");
-                zipOut.putNextEntry(zipEntry);
-                final byte[] bytes = new byte[1024];
-                int length;
-                while ((length = fis.read(bytes)) >= 0) {
-                    zipOut.write(bytes, 0, length);
-                }
-                zipOut.close();
-                fis.close();
-                fos.close();
-                latest.delete();
-                latest.createNewFile();
-                PrintWriter writer = new PrintWriter(new FileWriter(latest, true));
-                toAdd.forEach(writer::println);
-                toAdd.clear();
-                writer.close();
-
-                zipping = false;
-            } catch (Exception e) {
-                Console.logError(e.getMessage());
-            }
-        }));
+        this.zip.zipAndReplace(latest,toAdd);
     }
 
     private void appendDate(StringBuilder builder) {
@@ -125,7 +80,7 @@ public abstract class AbstractLogger implements Log {
     }
 
     private void writeToFile(String string) throws IOException {
-        if (zipping) {
+        if (this.zip.isZipping()) {
             toAdd.add(string);
             return;
         }

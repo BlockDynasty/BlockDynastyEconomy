@@ -1,6 +1,6 @@
 # Main Configuration file.
 # BlockDynastyEconomy Plugin
-# Version: 1.2.5
+# Version: 1.3.6
 
 # Developer(s): @Federkone.
 
@@ -70,6 +70,12 @@ transaction_log_vault: false
 
 # Enable or Disable the transaction log. The transaction log is a log of all transactions that
 transaction_log: true
+
+# Number of days to keep archived transaction logs zip files. 0 keeps them forever.
+transaction_log_max_archives: 0
+
+# Maximum number of archived transaction logs zip files to keep, oldest removed first. 0 means no limit.
+transaction_log_retention_days: 0
 
 sql:
   # You have three valid storage methods, mariadb/mysql/sqlite/h2. You would have to enter the database credentials below.

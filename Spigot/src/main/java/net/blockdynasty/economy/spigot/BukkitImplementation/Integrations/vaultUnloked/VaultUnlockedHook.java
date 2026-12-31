@@ -283,7 +283,7 @@ public class VaultUnlockedHook implements Economy {
         if(resultDeposit.isSuccess()){
             return new EconomyResponse(amount, getBalance("",accountID), EconomyResponse.ResponseType.SUCCESS, "deposit success for "+accountID);
         }
-        return new EconomyResponse(amount, getBalance("",accountID), EconomyResponse.ResponseType.FAILURE, "Transaction error"+resultDeposit.getErrorMessage());
+        return failedDeposit(accountID, amount, null, resultDeposit.getErrorMessage());
     }
 
     @Override
@@ -297,7 +297,15 @@ public class VaultUnlockedHook implements Economy {
         if(resultDeposit.isSuccess()){
             return new EconomyResponse(amount, getBalance("",accountID,"",currency), EconomyResponse.ResponseType.SUCCESS, "deposit success for "+accountID);
         }
-        return new EconomyResponse(amount, getBalance("",accountID,"",currency), EconomyResponse.ResponseType.FAILURE, "Transaction error"+resultDeposit.getErrorMessage());
+        return failedDeposit(accountID, amount, currency, resultDeposit.getErrorMessage());
+    }
+
+    private EconomyResponse failedDeposit(UUID accountID, BigDecimal amount, String currency, String error) {
+        if (!hasAccount(accountID)) {
+            return new EconomyResponse(BigDecimal.ZERO, BigDecimal.ZERO, EconomyResponse.ResponseType.FAILURE, error);
+        }
+        BigDecimal balance = currency == null ? api.getBalance(accountID) : api.getBalance(accountID, currency);
+        return new EconomyResponse(amount, balance, EconomyResponse.ResponseType.FAILURE, "Transaction error"+error);
     }
 
     @Override

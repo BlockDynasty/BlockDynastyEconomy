@@ -100,7 +100,7 @@ public class Economy {
         this.createSubscriber(configuration,platformAdapter);
         Economy.playerJoinListener = new PlayerJoinListener(core.getUseCaseFactory(),core.getServicesManager().getAccountService(),configuration.getBoolean("online"),platformAdapter.isOnlineMode());
         HardCashService.init(configuration, platformAdapter, core.getUseCaseFactory().deposit(),core.getUseCaseFactory().withdraw(),core.getUseCaseFactory().pay(),core.getUseCaseFactory().searchCurrency());
-        CommandService.init(platformAdapter,core.getUseCaseFactory());
+        CommandService.init(platformAdapter,core.getUseCaseFactory(),configuration.getStringList("Blacklist-commands"));
         GUISystem.init(core.getUseCaseFactory(),platformAdapter,new Message(),configuration);
         EventListener.register(core.getServicesManager().getEventManager(),platformAdapter);
 

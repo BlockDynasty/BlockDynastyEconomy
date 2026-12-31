@@ -71,10 +71,10 @@ transaction_log_vault: false
 # Enable or Disable the transaction log. The transaction log is a log of all transactions that
 transaction_log: true
 
-# Number of days to keep archived transaction logs zip files. 0 keeps them forever.
+# Maximum number of archived transaction logs zip files to keep, oldest removed first. 0 means no limit.
 transaction_log_max_archives: 0
 
-# Maximum number of archived transaction logs zip files to keep, oldest removed first. 0 means no limit.
+# Number of days to keep archived transaction logs zip files. 0 keeps them forever.
 transaction_log_retention_days: 0
 
 sql:
@@ -99,6 +99,18 @@ redis:
   password: ""
   user: default
 
+#Ommitted commands from the economy system. Ex: pay, eco, bank, bal, baltop, exchange, offer, deposit
+#this option allows you to omit main commands that we do not want to interfere with other systems that have the same commands/aliases
+#NOTE!! For proper operation, restart the server after modifying this list of commands.
+Blacklist-commands:
+#  - "eco"
+#  - "pay"
+#  - "bank"
+#  - "bal"
+#  - "baltop"
+#  - "exchange"
+#  - "offer"
+#  - "deposit"
 
 # enableDistanceLimitOffer true, maxDistanceOffer is the maximum distance in blocks that a player
 # can be to make/accept an offer/trade currencies. example: 5 blocks, 10 blocks, etc.

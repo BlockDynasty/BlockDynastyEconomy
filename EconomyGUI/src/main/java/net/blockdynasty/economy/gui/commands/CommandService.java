@@ -16,6 +16,7 @@
 
 package net.blockdynasty.economy.gui.commands;
 
+import com.sun.tools.javac.Main;
 import net.blockdynasty.economy.core.aplication.useCase.UseCaseFactory;
 import net.blockdynasty.economy.gui.commands.abstractions.Command;
 import net.blockdynasty.economy.gui.commands.templates.administrators.EconomyGUICommand;
@@ -27,6 +28,7 @@ import net.blockdynasty.economy.gui.commands.templates.users.OfferSubCommand.Acc
 import net.blockdynasty.economy.gui.commands.templates.users.OfferSubCommand.CancelOfferCommand;
 import net.blockdynasty.economy.gui.commands.templates.users.OfferSubCommand.CreateOfferCommand;
 import net.blockdynasty.economy.gui.commands.templates.users.OfferSubCommand.DenyOfferCommand;
+import net.blockdynasty.economy.libs.services.configuration.IConfiguration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,11 +37,13 @@ public class CommandService {
     private static List<Command> MainCommands;
     private static UseCaseFactory useCaseFactory;
     private static PlatformCommand platformAdapter;
+    private static List<String> blackList;
 
-    public static void init(PlatformCommand platformAdapter, UseCaseFactory useCaseFactory) {
+    public static void init(PlatformCommand platformAdapter, UseCaseFactory useCaseFactory,List<String> blackList) {
         //MessageService.setProvider(messageProvider);
         CommandService.MainCommands = new ArrayList<>();
         CommandService.useCaseFactory = useCaseFactory;
+        CommandService.blackList = blackList;
         CommandService.platformAdapter = platformAdapter;
         CommandService.registerCommands();
     }
@@ -118,6 +122,8 @@ public class CommandService {
         offerCommand.registerSubCommand(denyOfferCommand);
 
         Deposit deposit = new Deposit(platformAdapter,useCaseFactory.transferFunds());
+
+        //exclude commands in blacklist config...
         MainCommands.add(deposit);
         MainCommands.add(economyCommand);
         MainCommands.add(offerCommand);
@@ -126,6 +132,9 @@ public class CommandService {
         MainCommands.add(balanceTopCommand);
         MainCommands.add(exchangeCommand);
         MainCommands.add(bankGUICommand);
+
+        if (blackList == null) return;
+        MainCommands.removeIf(command -> blackList.contains(command.getName().toLowerCase()));
     }
 
     public static List<Command> getMainCommands() {

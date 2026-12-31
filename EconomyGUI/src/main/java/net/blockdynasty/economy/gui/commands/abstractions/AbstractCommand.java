@@ -26,12 +26,28 @@ public abstract class AbstractCommand implements Command {
     private final List<String> args = new ArrayList<>();
     private final String name;
     private String description="";
+    private List<String> aliases = new ArrayList<>();
     private String permission="";
+
+    public AbstractCommand( String name,String permission,List<String> args,String description,List<String> aliases) {
+        this.name = name;
+        this.description = description;
+        this.aliases = aliases;
+        this.permission = permission;
+        this.args.addAll(args);
+    }
 
     public AbstractCommand( String name,String permission,List<String> args) {
         this.name = name;
         this.permission = permission;
         this.args.addAll(args);
+    }
+
+    public AbstractCommand( String name,String permission,String description,List<String> aliases) {
+        this.name = name;
+        this.permission = permission;
+        this.description = description;
+        this.aliases = aliases;
     }
 
     public AbstractCommand( String name,String permission) {
@@ -61,6 +77,10 @@ public abstract class AbstractCommand implements Command {
     @Override
     public String getDescription() {
         return description;
+    }
+    @Override
+    public List<String> getAliases() {
+        return this.aliases;
     }
     @Override
     public String getPermission() {

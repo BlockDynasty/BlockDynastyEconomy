@@ -24,6 +24,7 @@ public interface Command {
     List<String> getArgs();
     String getName();
     String getDescription();
+    List<String> getAliases();
     String getPermission();
     void registerSubCommand(Command executor);
 }

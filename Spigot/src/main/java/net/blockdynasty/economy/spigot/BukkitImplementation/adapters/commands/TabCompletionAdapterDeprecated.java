@@ -28,11 +28,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class TabCompletionAdapter implements TabCompleter {
+@Deprecated
+public class TabCompletionAdapterDeprecated implements TabCompleter {
     private final Command rootCommand;
 
 
-    public TabCompletionAdapter(Command command) {
+    public TabCompletionAdapterDeprecated(Command command) {
         this.rootCommand = command;
     }
 

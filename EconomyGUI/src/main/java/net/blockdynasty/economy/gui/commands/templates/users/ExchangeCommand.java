@@ -29,7 +29,8 @@ public class ExchangeCommand extends AbstractCommand {
     private IExchangeUseCase exchange;
 
     public ExchangeCommand(IExchangeUseCase exchange) {
-        super("exchange","BlockDynastyEconomy.players.exchange", List.of("fromCurrency","toCurrency","toAmount" ));
+        super("exchange","BlockDynastyEconomy.players.exchange",
+                List.of("fromCurrency","toCurrency","toAmount" ),"Exchange currencies.",List.of("intercambiar"));
         this.exchange = exchange;
     }
 

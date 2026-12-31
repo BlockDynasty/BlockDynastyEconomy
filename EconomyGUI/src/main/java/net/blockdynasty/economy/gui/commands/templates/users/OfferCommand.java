@@ -25,7 +25,8 @@ import java.util.List;
 public class OfferCommand extends AbstractCommand {
 
     public OfferCommand() {
-        super("offer","BlockDynastyEconomy.players.offer");
+        super("offer","BlockDynastyEconomy.players.offer",
+                "Offer currency to another player.",List.of("ofertar","ofrecer"));
     }
 
     @Override

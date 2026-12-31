@@ -21,10 +21,12 @@ import net.blockdynasty.economy.gui.commands.abstractions.IEntityCommands;
 import net.blockdynasty.economy.gui.gui.GUIFactory;
 import net.blockdynasty.economy.gui.gui.components.IEntityGUI;
 
+import java.util.List;
+
 public class BankGUICommand extends AbstractCommand {
 
     public BankGUICommand() {
-        super("bank", "BlockDynastyEconomy.players.bank");
+        super("bank", "BlockDynastyEconomy.players.bank","Opens the bank GUI.", List.of("banco"));
     }
 
     @Override

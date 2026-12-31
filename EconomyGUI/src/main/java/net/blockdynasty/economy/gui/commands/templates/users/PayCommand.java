@@ -31,7 +31,7 @@ public class PayCommand extends AbstractCommand {
     private final PlatformCommand platformAdapter;
 
     public PayCommand(PayUseCase pay, PlatformCommand platformAdapter) {
-        super("pay","BlockDynastyEconomy.players.pay", List.of("player","amount","currency"));
+        super("pay","BlockDynastyEconomy.players.pay", List.of("player","amount","currency"),"Pays another account",List.of("pagar"));
         this.platformAdapter = platformAdapter;
         this.pay = pay;
     }

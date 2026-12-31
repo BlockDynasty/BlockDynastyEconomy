@@ -25,6 +25,7 @@ import net.blockdynasty.economy.gui.commands.abstractions.AbstractCommand;
 import net.blockdynasty.economy.libs.util.colors.ChatColor;
 import net.blockdynasty.economy.libs.services.messages.MessageService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +33,8 @@ public class BalanceCommand extends AbstractCommand {
     private final GetBalanceUseCase balance;
 
     public BalanceCommand(GetBalanceUseCase balance) {
-        super("balance","BlockDynastyEconomy.players.balance");
+        super("balance","BlockDynastyEconomy.players.balance",
+                "Shows your balances",List.of("bal","money"));
         this.balance = balance;
     }
 

@@ -34,7 +34,8 @@ public class BalanceTopCommand extends AbstractCommand {
     private final GetTopAccountsUseCase getTopAccountsUseCase;
 
     public BalanceTopCommand(GetTopAccountsUseCase getTopAccountsUseCase) {
-        super("baltop" ,"BlockDynastyEconomy.players.baltop", List.of("currency" ,"limit"));
+        super("baltop" ,"BlockDynastyEconomy.players.baltop", List.of("currency" ,"limit")
+        ,"Shows the top balances of the server",List.of("top", "balancetop", "moneytop"));
         this.getTopAccountsUseCase = getTopAccountsUseCase;
     }
 

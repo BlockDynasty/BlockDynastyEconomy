@@ -25,7 +25,8 @@ import java.util.List;
 public class EconomyCommand extends AbstractCommand {
 
     public EconomyCommand() {
-        super("eco","BlockDynastyEconomy.economy");
+        super("eco","BlockDynastyEconomy.economy",
+                "Main command dynasty economy",List.of("economy,dynastyeconomy"));
     }
 
     @Override

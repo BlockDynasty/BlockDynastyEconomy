@@ -67,7 +67,11 @@ public class VaultHook extends AbstractEconomy {
 
     @Override
     public boolean has(String playerName, double amount) {  //El jugador X tiene X cantidad de "dinero default"
-        return api.hasAmount(playerName, BigDecimal.valueOf(amount));
+        try {
+            return api.hasAmount(playerName, BigDecimal.valueOf(amount));
+        }catch (IllegalStateException e){
+            return false;
+        }
     }
 
     @Override
@@ -88,7 +92,11 @@ public class VaultHook extends AbstractEconomy {
     //caso de uso obtener balance
     @Override
     public double getBalance(String playerName) {
-        return api.getBalance(playerName).doubleValue();
+        try {
+            return api.getBalance(playerName).doubleValue();
+        }catch (IllegalStateException e){
+            return 0;
+        }
     }
 
     //caso de uso obtener balance

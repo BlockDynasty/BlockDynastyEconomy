@@ -66,7 +66,12 @@ public class NonPlayerAccountTreasury implements NonPlayerAccount {
 
     @Override
     public @NotNull CompletableFuture<BigDecimal> retrieveBalance(@NotNull Currency currency) {
-        return CompletableFuture.completedFuture(api.getBalance(nameAccount, currency.getIdentifier()));
+        try {
+            BigDecimal balance = api.getBalance(nameAccount, currency.getIdentifier());
+            return CompletableFuture.completedFuture(balance);
+        } catch (IllegalStateException e) {
+            return CompletableFuture.failedFuture(e);
+        }
     }
 
     @Override

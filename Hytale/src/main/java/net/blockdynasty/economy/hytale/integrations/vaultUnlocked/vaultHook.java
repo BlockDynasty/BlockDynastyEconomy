@@ -169,47 +169,83 @@ public class vaultHook implements Economy {
 
     @Override
     public @NotNull BigDecimal getBalance(@NotNull String pluginName, @NotNull UUID accountID) {
-        return api.getBalance(accountID);
+        try {
+            return api.getBalance(accountID);
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public @NotNull BigDecimal getBalance(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String world) {
-        return api.getBalance(accountID);
+        try {
+            return api.getBalance(accountID);
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public @NotNull BigDecimal getBalance(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String world, @NotNull String currency) {
-        return api.getBalance(accountID,currency);
+        try {
+            return api.getBalance(accountID,currency);
+        }catch (IllegalStateException e) {
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public @NotNull BigDecimal balance(@NotNull String pluginName, @NotNull UUID accountID) {
-        return api.getBalance(accountID);
+        try {
+            return api.getBalance(accountID);
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public @NotNull BigDecimal balance(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String world) {
-        return api.getBalance(accountID);
+        try {
+            return api.getBalance(accountID);
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public @NotNull BigDecimal balance(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String world, @NotNull String currency) {
-        return api.getBalance(accountID,currency);
+        try {
+            return api.getBalance(accountID,currency);
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public boolean has(@NotNull String pluginName, @NotNull UUID accountID, @NotNull BigDecimal amount) {
-        return api.hasAmount(accountID, amount);
+        try {
+            return api.hasAmount(accountID, amount);
+        }catch (IllegalStateException e){
+            return false;
+        }
     }
 
     @Override
     public boolean has(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String worldName, @NotNull BigDecimal amount) {
-        return api.hasAmount(accountID, amount);
+        try {
+            return api.hasAmount(accountID, amount);
+        }catch (IllegalStateException e){
+            return false;
+        }
     }
 
     @Override
     public boolean has(@NotNull String pluginName, @NotNull UUID accountID, @NotNull String worldName, @NotNull String currency, @NotNull BigDecimal amount) {
-        return api.hasAmount(accountID, amount, currency);
+        try {
+            return api.hasAmount(accountID, amount, currency);
+        }catch (IllegalStateException e){
+            return false;
+        }
     }
 
     //todo: implementar

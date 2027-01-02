@@ -54,7 +54,12 @@ public class PlayerAccountTreasury implements PlayerAccount {
 
     @Override
     public @NotNull CompletableFuture<BigDecimal> retrieveBalance(@NotNull Currency currency) {
-        return CompletableFuture.completedFuture(api.getBalance(accountUUID, currency.getIdentifier()));
+        try {
+            BigDecimal value = api.getBalance(accountUUID, currency.getIdentifier());
+            return CompletableFuture.completedFuture(value);
+        }catch (IllegalStateException e){
+            return CompletableFuture.failedFuture(e);
+        }
     }
 
     @Override

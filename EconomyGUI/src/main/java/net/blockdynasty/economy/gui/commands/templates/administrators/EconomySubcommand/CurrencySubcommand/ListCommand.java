@@ -33,10 +33,7 @@ public class ListCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         List<ICurrency> currencies = searchCurrencyUseCase.getCurrencies();
         sender.sendMessage( "There are " + currencies.size() + " currencies.");
         for (ICurrency currency : currencies) {

@@ -36,11 +36,7 @@ public class DeleteAccountCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String playerName = args[0];
         IPlayer player = platformAdapter.getPlayer(playerName);
         Result<Void> result =deleteAccountUseCase.execute(playerName);

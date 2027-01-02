@@ -38,11 +38,7 @@ public class BuyCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         IPlayer player = platformAdapter.getPlayer(args[0]);
 
         if(player==null) {

@@ -20,11 +20,7 @@ public class DepositItemCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String target = args[0];
         String montoString= args[1];
         String currencyName = args[2];

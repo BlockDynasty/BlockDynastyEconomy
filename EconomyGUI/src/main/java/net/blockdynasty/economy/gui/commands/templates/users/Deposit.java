@@ -21,11 +21,7 @@ public class Deposit extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if (!super.execute(sender, args)) {
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String targetName = args[0]; //nombre del jugador
         String currencyName = args[2];  //nombre de la moneda
 

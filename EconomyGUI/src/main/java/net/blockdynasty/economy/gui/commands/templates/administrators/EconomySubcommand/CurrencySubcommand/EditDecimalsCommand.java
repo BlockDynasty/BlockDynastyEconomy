@@ -33,11 +33,7 @@ public class EditDecimalsCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String currencyName = args[0];
 
         try {

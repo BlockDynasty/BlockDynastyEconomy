@@ -35,11 +35,7 @@ public class EditColorCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         if (args.length < 2) {
             sender.sendMessage(ChatColor.stringValueOf(Colors.BLACK)+" BLACK");
             sender.sendMessage(ChatColor.stringValueOf(Colors.DARK_BLUE)+" DARK BLUE");

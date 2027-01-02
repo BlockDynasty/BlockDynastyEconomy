@@ -95,7 +95,7 @@ public abstract class AbstractCommand implements Command {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
+    public final boolean execute(IEntityCommands sender, String[] args) {
         if (hasPermission()) {
             if (!sender.hasPermission(getPermission())){
                 sender.sendMessage(MessageService.getMessage("nopermission"));
@@ -110,6 +110,9 @@ public abstract class AbstractCommand implements Command {
                 return false;
             }
         }
-        return true;
+
+        return executeDelegation(sender, args);
     }
+
+    protected abstract boolean executeDelegation(IEntityCommands sender, String[] args);
 }

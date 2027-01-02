@@ -17,11 +17,7 @@ public class ExtractHardCashCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         //extract currency and amount from args
         String currency = args[0];
         double amount;

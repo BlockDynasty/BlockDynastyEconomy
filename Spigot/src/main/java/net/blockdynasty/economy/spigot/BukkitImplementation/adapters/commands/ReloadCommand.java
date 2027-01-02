@@ -17,10 +17,7 @@ public class ReloadCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute(sender, args)){
-            return false;
-        }
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         if(sender instanceof EntityConsoleAdapter){
             plugin.reload();
         }else{

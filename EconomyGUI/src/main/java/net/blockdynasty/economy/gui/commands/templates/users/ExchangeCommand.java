@@ -35,11 +35,7 @@ public class ExchangeCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
        /* if (args.length < 4) {
             F.getExchangeHelp(sender);
             return true;

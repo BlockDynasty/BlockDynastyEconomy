@@ -36,11 +36,7 @@ public class AcceptOfferCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String playerNme = args[0];
         IPlayer playerFrom = platformAdapter.getPlayer(playerNme);
 

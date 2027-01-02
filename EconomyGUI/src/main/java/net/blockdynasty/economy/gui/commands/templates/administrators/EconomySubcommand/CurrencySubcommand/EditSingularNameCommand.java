@@ -33,11 +33,7 @@ public class EditSingularNameCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String plural = args[0];
         String newPlural = args[1];
         try {

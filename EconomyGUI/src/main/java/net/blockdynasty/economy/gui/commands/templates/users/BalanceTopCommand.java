@@ -40,11 +40,7 @@ public class BalanceTopCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String nameCurrency =  args[0];
         int limit = 10;
         if (args.length>1){

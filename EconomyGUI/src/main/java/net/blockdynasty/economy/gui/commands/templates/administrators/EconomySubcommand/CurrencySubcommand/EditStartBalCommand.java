@@ -34,10 +34,7 @@ public class EditStartBalCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         double amount;
         try {
             amount = Double.parseDouble(args[1]);

@@ -30,11 +30,7 @@ public class BankGUICommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         IEntityGUI entityGUI = sender.asEntityGUI();
         if (entityGUI != null) {
             GUIFactory.bankPanel(entityGUI).open();

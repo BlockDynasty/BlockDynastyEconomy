@@ -39,11 +39,7 @@ public class BalanceCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         Result<List<Money>> resultBalances = balance.getBalances(sender.getName());
         if (!resultBalances.isSuccess()) {
             sender.sendMessage(resultBalances.getErrorMessage()+ " "+resultBalances.getErrorCode());

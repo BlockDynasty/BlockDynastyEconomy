@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,16 +29,13 @@ public class ExchangeCommand extends AbstractCommand {
     private IExchangeUseCase exchange;
 
     public ExchangeCommand(IExchangeUseCase exchange) {
-        super("exchange","BlockDynastyEconomy.players.exchange", List.of("fromCurrency","toCurrency","toAmount" ));
+        super("exchange","BlockDynastyEconomy.players.exchange",
+                List.of("fromCurrency","toCurrency","toAmount" ),"Exchange currencies.",List.of("intercambiar"));
         this.exchange = exchange;
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
        /* if (args.length < 4) {
             F.getExchangeHelp(sender);
             return true;

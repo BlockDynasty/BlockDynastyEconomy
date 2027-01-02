@@ -230,7 +230,7 @@ class DynastyEconomyApi implements DynastyEconomy {
         return handleResult(this.withdrawUseCase.execute(name,currency, amount));
     }
 
-    public BigDecimal getBalance(UUID uuid){
+    public BigDecimal getBalance(UUID uuid)throws IllegalStateException{
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(uuid);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve default balance: " + balanceResult.getErrorMessage());
@@ -239,7 +239,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public BigDecimal getBalance(String name) {
+    public BigDecimal getBalance(String name)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(name);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve default balance: " + balanceResult.getErrorMessage());
@@ -247,7 +247,7 @@ class DynastyEconomyApi implements DynastyEconomy {
         return balanceResult.getValue().getAmount();
     }
 
-    public BigDecimal getBalance(UUID uuid, String currency) {
+    public BigDecimal getBalance(UUID uuid, String currency)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(uuid, currency);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance for currency '" + currency + "': " + balanceResult.getErrorMessage());
@@ -256,7 +256,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public BigDecimal getBalance(String name, String currency) {
+    public BigDecimal getBalance(String name, String currency)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(name, currency);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance for currency '" + currency + "': " + balanceResult.getErrorMessage());
@@ -287,7 +287,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public boolean hasAmount(UUID uuid, BigDecimal amount) {
+    public boolean hasAmount(UUID uuid, BigDecimal amount)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(uuid);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance: " + balanceResult.getErrorMessage());
@@ -296,7 +296,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public boolean hasAmount(String name, BigDecimal amount) {
+    public boolean hasAmount(String name, BigDecimal amount)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(name);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance: " + balanceResult.getErrorMessage());
@@ -305,7 +305,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public boolean hasAmount(UUID uuid, BigDecimal amount, String currency) {
+    public boolean hasAmount(UUID uuid, BigDecimal amount, String currency)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(uuid , currency);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance: " + balanceResult.getErrorMessage());
@@ -314,7 +314,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public boolean hasAmount(String name, BigDecimal amount, String currency) {
+    public boolean hasAmount(String name, BigDecimal amount, String currency)throws IllegalStateException {
         Result<Money> balanceResult =  this.getBalanceUseCase.execute(name , currency);
         if (!balanceResult.isSuccess()) {
             throw new IllegalStateException("Failed to retrieve balance: " + balanceResult.getErrorMessage());
@@ -614,7 +614,7 @@ class DynastyEconomyApi implements DynastyEconomy {
         }}
 
     @Override
-    public EconomyResponse setCurrencyDecimalSupport(String currencyName, boolean supportDecimals) {
+    public EconomyResponse setCurrencyDecimalSupport(String currencyName, boolean supportDecimals)throws IllegalStateException {
         try {
             Result<ICurrency> currency =searchCurrencyUseCase.getCurrency(currencyName);
             if (!currency.isSuccess()) {
@@ -671,7 +671,7 @@ class DynastyEconomyApi implements DynastyEconomy {
     }
 
     @Override
-    public EconomyResponse setPayable(String currencyName, boolean isPayable) {
+    public EconomyResponse setPayable(String currencyName, boolean isPayable)throws IllegalStateException {
         try {
             Result<ICurrency> currency =searchCurrencyUseCase.getCurrency(currencyName);
             if (!currency.isSuccess()) {

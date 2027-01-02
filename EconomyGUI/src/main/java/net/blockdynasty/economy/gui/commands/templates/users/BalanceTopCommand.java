@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,16 +34,13 @@ public class BalanceTopCommand extends AbstractCommand {
     private final GetTopAccountsUseCase getTopAccountsUseCase;
 
     public BalanceTopCommand(GetTopAccountsUseCase getTopAccountsUseCase) {
-        super("baltop" ,"BlockDynastyEconomy.players.baltop", List.of("currency" ,"limit"));
+        super("baltop" ,"BlockDynastyEconomy.players.baltop", List.of("currency" ,"limit")
+        ,"Shows the top balances of the server",List.of("top", "balancetop", "moneytop"));
         this.getTopAccountsUseCase = getTopAccountsUseCase;
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String nameCurrency =  args[0];
         int limit = 10;
         if (args.length>1){

@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -100,7 +100,7 @@ public class Economy {
         this.createSubscriber(configuration,platformAdapter);
         Economy.playerJoinListener = new PlayerJoinListener(core.getUseCaseFactory(),core.getServicesManager().getAccountService(),configuration.getBoolean("online"),platformAdapter.isOnlineMode());
         HardCashService.init(configuration, platformAdapter, core.getUseCaseFactory().deposit(),core.getUseCaseFactory().withdraw(),core.getUseCaseFactory().pay(),core.getUseCaseFactory().searchCurrency());
-        CommandService.init(platformAdapter,core.getUseCaseFactory());
+        CommandService.init(platformAdapter,core.getUseCaseFactory(),configuration.getStringList("Blacklist-commands"));
         GUISystem.init(core.getUseCaseFactory(),platformAdapter,new Message(),configuration);
         EventListener.register(core.getServicesManager().getEventManager(),platformAdapter);
 

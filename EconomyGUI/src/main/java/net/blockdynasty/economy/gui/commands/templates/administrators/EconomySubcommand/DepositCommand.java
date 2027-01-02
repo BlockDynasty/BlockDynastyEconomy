@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,11 +35,7 @@ public class DepositCommand extends AbstractCommand {
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String target = args[0];
         String montoString= args[1];
         String currencyName = args[2];

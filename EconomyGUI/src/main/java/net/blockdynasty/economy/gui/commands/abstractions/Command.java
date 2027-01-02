@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,6 +24,7 @@ public interface Command {
     List<String> getArgs();
     String getName();
     String getDescription();
+    List<String> getAliases();
     String getPermission();
     void registerSubCommand(Command executor);
 }

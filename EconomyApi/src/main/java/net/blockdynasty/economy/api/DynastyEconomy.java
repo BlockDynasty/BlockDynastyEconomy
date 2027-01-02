@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -125,31 +125,35 @@ public interface DynastyEconomy extends Service<UUID> {
      *
      * @param uuid - The users unique ID.
      * @return - The default currency balance of the user.
+     * @throws IllegalStateException - If the account does not exist or is blocked.
      */
-    BigDecimal getBalance(UUID uuid);
+    BigDecimal getBalance(UUID uuid)throws IllegalStateException;
 
     /**
      *
      * @param name - The users name.
      * @return - The default currency balance of the user.
+     * @throws IllegalStateException - If the account does not exist or is blocked.
      */
-    BigDecimal getBalance(String name);
+    BigDecimal getBalance(String name)throws IllegalStateException;
 
     /**
      *
      * @param uuid - The users unique ID.
      * @param currency - An amount of the default currency.
      * @return - The balance of the specified currency.
+     * @throws IllegalStateException - If the account does not exist or if the currency does not exist.
      */
-    BigDecimal getBalance(UUID uuid, String currency);
+    BigDecimal getBalance(UUID uuid, String currency)throws IllegalStateException;
 
     /**
      *
      * @param name - The users name.
      * @param currency - An amount of the default currency.
      * @return - The balance of the specified currency.
+     * @throws IllegalStateException - If the account does not exist or if the currency does not exist.
      */
-    BigDecimal getBalance(String name, String currency);
+    BigDecimal getBalance(String name, String currency)throws IllegalStateException;
 
     /**
      *
@@ -194,31 +198,34 @@ public interface DynastyEconomy extends Service<UUID> {
      *
      * @param uuid - The users unique ID.
      * @param amount - An amount of a currency
-     */
-    boolean hasAmount(UUID uuid, BigDecimal amount);
+     * @throws IllegalStateException - If the account does not exist or is blocked.     */
+    boolean hasAmount(UUID uuid, BigDecimal amount)throws IllegalStateException;
 
     /**
      *
      * @param name - The users name.
      * @param amount - An amount of a currency
+     * @throws IllegalStateException - If the account does not exist or is blocked.
      */
-    boolean hasAmount(String name , BigDecimal amount);
+    boolean hasAmount(String name , BigDecimal amount)throws IllegalStateException;
 
     /**
      *
      * @param uuid - The users unique ID.
      * @param amount - An amount of a currency
      * @param currency - A specified currency.
+     * @throws IllegalStateException - If the account does not exist or if the currency does not exist.
      */
-    boolean hasAmount(UUID uuid, BigDecimal amount, String currency);
+    boolean hasAmount(UUID uuid, BigDecimal amount, String currency)throws IllegalStateException;
 
     /**
      *
      * @param name - The users name.
      * @param amount - An amount of a currency
      * @param currency - A specified currency.
+     * @throws IllegalStateException - If the account does not exist or if the currency does not exist.
      */
-    boolean hasAmount(String name , BigDecimal amount, String currency);
+    boolean hasAmount(String name , BigDecimal amount, String currency)throws IllegalStateException;
 
     /**
      *
@@ -396,8 +403,9 @@ public interface DynastyEconomy extends Service<UUID> {
      * @param currencyName - The name of the currency.
      * @param supportDecimals - A boolean indicating whether the currency should support decimals.
      * @return - An EconomyResponse indicating the success or failure of setting the currency decimal support.
+     * @throws IllegalStateException - If the currency does not exist or if the operation is not allowed.
      */
-    EconomyResponse setCurrencyDecimalSupport(String currencyName, boolean supportDecimals);
+    EconomyResponse setCurrencyDecimalSupport(String currencyName, boolean supportDecimals)throws IllegalStateException;
 
     /**
      *
@@ -435,8 +443,9 @@ public interface DynastyEconomy extends Service<UUID> {
      * @param currencyName - The name of the currency.
      * @param isPayable - A boolean indicating whether the currency should be payable.
      * @return - An EconomyResponse indicating the success or failure of setting the currency payable status.
+     * @throws IllegalStateException - If the currency does not exist or if the operation is not allowed.
      */
-    EconomyResponse setPayable(String currencyName, boolean isPayable);
+    EconomyResponse setPayable(String currencyName, boolean isPayable)throws IllegalStateException;
 
     /**
      *

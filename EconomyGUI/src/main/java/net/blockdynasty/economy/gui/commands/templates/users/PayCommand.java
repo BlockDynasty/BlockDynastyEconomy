@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,17 +31,13 @@ public class PayCommand extends AbstractCommand {
     private final PlatformCommand platformAdapter;
 
     public PayCommand(PayUseCase pay, PlatformCommand platformAdapter) {
-        super("pay","BlockDynastyEconomy.players.pay", List.of("player","amount","currency"));
+        super("pay","BlockDynastyEconomy.players.pay", List.of("player","amount","currency"),"Pays another account",List.of("pagar"));
         this.platformAdapter = platformAdapter;
         this.pay = pay;
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         String targetName = args[0]; //nombre del jugador
 
         IPlayer target = platformAdapter.getPlayer(targetName);

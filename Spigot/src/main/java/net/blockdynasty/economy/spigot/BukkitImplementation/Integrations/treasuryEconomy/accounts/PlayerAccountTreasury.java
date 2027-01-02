@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -54,7 +54,12 @@ public class PlayerAccountTreasury implements PlayerAccount {
 
     @Override
     public @NotNull CompletableFuture<BigDecimal> retrieveBalance(@NotNull Currency currency) {
-        return CompletableFuture.completedFuture(api.getBalance(accountUUID, currency.getIdentifier()));
+        try {
+            BigDecimal value = api.getBalance(accountUUID, currency.getIdentifier());
+            return CompletableFuture.completedFuture(value);
+        }catch (IllegalStateException e){
+            return CompletableFuture.failedFuture(e);
+        }
     }
 
     @Override

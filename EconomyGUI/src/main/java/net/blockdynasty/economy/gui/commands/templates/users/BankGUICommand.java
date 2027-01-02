@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,18 +21,16 @@ import net.blockdynasty.economy.gui.commands.abstractions.IEntityCommands;
 import net.blockdynasty.economy.gui.gui.GUIFactory;
 import net.blockdynasty.economy.gui.gui.components.IEntityGUI;
 
+import java.util.List;
+
 public class BankGUICommand extends AbstractCommand {
 
     public BankGUICommand() {
-        super("bank", "BlockDynastyEconomy.players.bank");
+        super("bank", "BlockDynastyEconomy.players.bank","Opens the bank GUI.", List.of("banco"));
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         IEntityGUI entityGUI = sender.asEntityGUI();
         if (entityGUI != null) {
             GUIFactory.bankPanel(entityGUI).open();

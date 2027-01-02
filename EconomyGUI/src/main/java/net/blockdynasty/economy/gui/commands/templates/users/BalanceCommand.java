@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +25,7 @@ import net.blockdynasty.economy.gui.commands.abstractions.AbstractCommand;
 import net.blockdynasty.economy.libs.util.colors.ChatColor;
 import net.blockdynasty.economy.libs.services.messages.MessageService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -32,16 +33,13 @@ public class BalanceCommand extends AbstractCommand {
     private final GetBalanceUseCase balance;
 
     public BalanceCommand(GetBalanceUseCase balance) {
-        super("balance","BlockDynastyEconomy.players.balance");
+        super("balance","BlockDynastyEconomy.players.balance",
+                "Shows your balances",List.of("bal","money"));
         this.balance = balance;
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         Result<List<Money>> resultBalances = balance.getBalances(sender.getName());
         if (!resultBalances.isSuccess()) {
             sender.sendMessage(resultBalances.getErrorMessage()+ " "+resultBalances.getErrorCode());

@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,34 +52,28 @@ public class UniqueAccountAdapter implements UniqueAccount{
 
     @Override
     public BigDecimal defaultBalance(Currency currency) {
-        return api.getBalance(account.getUuid());
+        try {
+            return api.getBalance(account.getUuid());
+        }catch (IllegalStateException e){
+            return BigDecimal.ZERO;
+        }
     }
 
     @Override
     public boolean hasBalance(Currency currency, Set<Context> contexts) {
-        try {
-            api.getBalance(account.getUuid());
-            return true;
-        }catch (Exception e){
-            return false;
-        }
+        return true;
     }
 
     @Override
     public boolean hasBalance(Currency currency, Cause cause) {
-        try {
-            api.getBalance(account.getUuid());
-            return true;
-        }catch (Exception e){
-            return false;
-        }
+        return true;
     }
 
     @Override
     public BigDecimal balance(Currency currency, Set<Context> contexts) {
         try {
             return api.getBalance(account.getUuid());
-        }catch (Exception e){
+        }catch (IllegalStateException e){
             return BigDecimal.ZERO;
         }
     }
@@ -88,7 +82,7 @@ public class UniqueAccountAdapter implements UniqueAccount{
     public BigDecimal balance(Currency currency, Cause cause) {
         try {
             return api.getBalance(account.getUuid());
-        }catch (Exception e){
+        }catch (IllegalStateException e){
             return BigDecimal.ZERO;
         }
     }

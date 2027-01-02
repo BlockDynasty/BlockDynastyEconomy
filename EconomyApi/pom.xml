@@ -6,7 +6,7 @@
 
     <groupId>net.blockdynasty</groupId>
     <artifactId>DynastyEconomyApi</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
     <packaging>jar</packaging>
 
     <name>BlockDynasty Economy API</name>

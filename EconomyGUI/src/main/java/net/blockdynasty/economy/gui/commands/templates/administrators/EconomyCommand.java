@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,15 +25,12 @@ import java.util.List;
 public class EconomyCommand extends AbstractCommand {
 
     public EconomyCommand() {
-        super("eco","BlockDynastyEconomy.economy");
+        super("eco","BlockDynastyEconomy.economy",
+                "Main command dynasty economy",List.of("economy,dynastyeconomy"));
     }
 
     @Override
-    public boolean execute(IEntityCommands sender, String[] args) {
-        if(!super.execute( sender, args)){
-            return false;
-        }
-
+    public boolean executeDelegation(IEntityCommands sender, String[] args) {
         if (args.length == 0) {
             List<Command> subCommands = getSubCommands();
             StringBuilder helpMessage = new StringBuilder(">>"+this.getName()+" Subcommands:\n");

@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,11 +28,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class TabCompletionAdapter implements TabCompleter {
+@Deprecated
+public class TabCompletionAdapterDeprecated implements TabCompleter {
     private final Command rootCommand;
 
 
-    public TabCompletionAdapter(Command command) {
+    public TabCompletionAdapterDeprecated(Command command) {
         this.rootCommand = command;
     }
 

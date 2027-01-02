@@ -1,5 +1,5 @@
 /**
- * Copyright 2025 Federico Barrionuevo "@federkone"
+ * Copyright 2026 Federico Barrionuevo "@federkone"
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -66,7 +66,12 @@ public class NonPlayerAccountTreasury implements NonPlayerAccount {
 
     @Override
     public @NotNull CompletableFuture<BigDecimal> retrieveBalance(@NotNull Currency currency) {
-        return CompletableFuture.completedFuture(api.getBalance(nameAccount, currency.getIdentifier()));
+        try {
+            BigDecimal balance = api.getBalance(nameAccount, currency.getIdentifier());
+            return CompletableFuture.completedFuture(balance);
+        } catch (IllegalStateException e) {
+            return CompletableFuture.failedFuture(e);
+        }
     }
 
     @Override
